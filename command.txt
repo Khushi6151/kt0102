@@ -1,0 +1,171 @@
+1.5: Naaptol Testrigor
+open url "https://www.naaptol.com/"
+enter "Headphone" into "Search"
+click "Search"
+check that page contains "Headphone"
+
+--------------------------------------------------------------------------
+1.6:
+package Hitlo.Hitlo;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+
+public class demo1 {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		
+		WebDriver d = new EdgeDriver();
+		d.get("https://practicetestautomation.com/practice-test-login/");
+		//System.out.println(d.getTitle());
+		//System.out.println(d.getCurrentUrl());
+		if(d.getTitle().contains("Test Login | Practice Test Automation") && d.getCurrentUrl().equals("https://practicetestautomation.com/practice-test-login/"))
+		{
+			d.findElement(By.name("username")).sendKeys("student");
+			d.findElement(By.name("password")).sendKeys("Password123");
+			d.findElement(By.className("btn")).click();
+			d.manage().window().maximize();
+			System.out.print("Current URL:-"+d.getCurrentUrl());
+			Thread.sleep(5000);
+			d.quit();
+			System.out.println("Test Case Pass");
+			
+		}
+		else
+		{
+			System.out.println("Test Case Fail");
+		}
+		
+		
+	}
+
+}
+
+--------------------------------------------------------------------------------------------
+1.4:
+package Exam.Set;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+public class News {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver d=new ChromeDriver();
+		d.get("https://www.nytimes.com/");
+		if(d.getTitle().contains("The New York Times"))
+		{
+			System.out.print("Test Passed");
+		}
+		else
+		{
+			System.out.print("Test Fail");
+		}
+		d.get("https://www.theguardian.com/");
+		if(d.getTitle().contains("The Guardian"))
+		{
+			System.out.print("Test Passed");
+		}
+		else
+		{
+			System.out.print("Test Fail");
+		}
+		
+		//d.findElement(By.className("message-component message-button no-children focusable btn-tertiary sp_choice_type_13")).click();
+		d.findElement(By.cssSelector("h3 a")).click();
+		Thread.sleep(3000);
+		d.quit();
+	}
+}
+
+------------------------------------------------------------------------------------------------
+1.3:
+package Hitlo.Hitlo;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class DEO2 {
+
+    public static void main(String[] args) throws InterruptedException {
+        WebDriver d = new ChromeDriver();
+        d.manage().window().maximize();
+        d.get("https://demo.prestashop.com/");
+
+        Thread.sleep(3000); // wait for iframe to load
+
+        // Switch to iframe where the actual shop is running
+        d.switchTo().frame(d.findElement(By.id("framelive")));
+
+        // Validate page title
+        if (d.getTitle().contains("PrestaShop")) 
+        {
+            System.out.println("Test Passed");
+        } else 
+        {
+            System.out.println("Test Failed: " + d.getTitle());
+        }
+
+        // Now find search box inside iframe
+        d.findElement(By.name("s")).sendKeys("The adventure begins Framed poster");
+        Thread.sleep(3000);
+
+        // Add to cart (fix selectors)
+        d.findElement(By.cssSelector(".product-title a")).click();
+        Thread.sleep(3000);
+        d.findElement(By.cssSelector("button.add-to-cart")).click();
+
+        Thread.sleep(5000);
+        d.quit();
+    }
+}
+
+-----------------------------------------------------------------------------------------------
+1.2:
+package rutu.abc;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class test {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver d=new ChromeDriver();
+		d.get("https://blazedemo.com/register");
+		//System.out.print(d.getTitle());
+		//System.out.print(d.getCurrentUrl());
+		if(d.getTitle().contains("BlazeDemo"))
+		{
+			System.out.println("Test Passed");
+		}
+		else
+		{
+			System.out.println("Test Failed");
+		}
+		if(d.getCurrentUrl().equals("https://blazedemo.com/register"))
+		{
+			System.out.println("Test Passed");
+		}
+		else
+		{
+			System.out.println("Test Failed");
+		}
+		d.manage().window().maximize();
+		d.findElement(By.name("name")).sendKeys("Rutanshi");
+		d.findElement(By.name("company")).sendKeys("TCS");
+		d.findElement(By.name("email")).sendKeys("rutu@gmail.com");
+		d.findElement(By.name("password")).sendKeys("Rutanshi@123");
+		d.findElement(By.name("password_confirmation")).sendKeys("Rutanshi@123");
+		d.findElement(By.cssSelector("button[type='submit']")).click();
+		Thread.sleep(3000);
+		d.quit();
+	}
+
+}
